@@ -633,6 +633,33 @@ describe('Runtime Settings', function () {
         settings.flowforge.projectLink.broker.should.have.property('password', 'BROKERPASSWORD')
         settings.flowforge.projectLink.should.not.have.property('useSharedSubscriptions')
     })
+    it('includes schemas token when schemas feature is on', async function () {
+        const result = runtimeSettings.getSettingsFile({
+            baseURL: 'https://BASEURL',
+            forgeURL: 'https://FORGEURL',
+            projectToken: 'PROJECTTOKEN',
+            features: {
+                schemas: true
+            },
+            settings: {}
+        })
+        const settings = await loadSettings(result)
+        settings.flowforge.should.have.property('schemas')
+        settings.flowforge.schemas.should.have.property('token', 'PROJECTTOKEN')
+    })
+    it('does not include schemas settings when schemas feature is off', async function () {
+        const result = runtimeSettings.getSettingsFile({
+            baseURL: 'https://BASEURL',
+            forgeURL: 'https://FORGEURL',
+            projectToken: 'PROJECTTOKEN',
+            features: {
+                schemas: false
+            },
+            settings: {}
+        })
+        const settings = await loadSettings(result)
+        settings.flowforge.should.not.have.property('schemas')
+    })
     it('sets catalogue when EE and setting is present', async function () {
         const result = runtimeSettings.getSettingsFile({
             baseURL: 'https://BASEURL',
