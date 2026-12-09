@@ -633,27 +633,43 @@ describe('Runtime Settings', function () {
         settings.flowforge.projectLink.broker.should.have.property('password', 'BROKERPASSWORD')
         settings.flowforge.projectLink.should.not.have.property('useSharedSubscriptions')
     })
-    it('includes schemas token when schemas feature is on', async function () {
+    it('passes the schemas settings through with the instance token when enabled', async function () {
+        const result = runtimeSettings.getSettingsFile({
+            baseURL: 'https://BASEURL',
+            forgeURL: 'https://FORGEURL',
+            projectToken: 'PROJECTTOKEN',
+            schemas: {
+                enabled: true,
+                extra: 'EXTRA'
+            },
+            settings: {}
+        })
+        const settings = await loadSettings(result)
+        settings.flowforge.should.have.property('schemas')
+        settings.flowforge.schemas.should.have.property('enabled', true)
+        settings.flowforge.schemas.should.have.property('extra', 'EXTRA')
+        settings.flowforge.schemas.should.have.property('token', 'PROJECTTOKEN')
+    })
+    it('does not include schemas settings when schemas are disabled', async function () {
+        const result = runtimeSettings.getSettingsFile({
+            baseURL: 'https://BASEURL',
+            forgeURL: 'https://FORGEURL',
+            projectToken: 'PROJECTTOKEN',
+            schemas: {
+                enabled: false
+            },
+            settings: {}
+        })
+        const settings = await loadSettings(result)
+        settings.flowforge.should.not.have.property('schemas')
+    })
+    it('does not include schemas settings when the platform sends none', async function () {
         const result = runtimeSettings.getSettingsFile({
             baseURL: 'https://BASEURL',
             forgeURL: 'https://FORGEURL',
             projectToken: 'PROJECTTOKEN',
             features: {
                 schemas: true
-            },
-            settings: {}
-        })
-        const settings = await loadSettings(result)
-        settings.flowforge.should.have.property('schemas')
-        settings.flowforge.schemas.should.have.property('token', 'PROJECTTOKEN')
-    })
-    it('does not include schemas settings when schemas feature is off', async function () {
-        const result = runtimeSettings.getSettingsFile({
-            baseURL: 'https://BASEURL',
-            forgeURL: 'https://FORGEURL',
-            projectToken: 'PROJECTTOKEN',
-            features: {
-                schemas: false
             },
             settings: {}
         })
