@@ -53,6 +53,7 @@
         "@flowfuse/nr-mqtt-nodes": "^0.4.2",
         "@flowfuse/nr-questdb": "^0.1.0",
         "@flowfuse/nr-project-nodes": "^1.0.0",
+        "@flowfuse/nr-schema-nodes": "^0.1.0",
         "@flowfuse/nr-subflow-export": "^1.0.2",
         "@flowfuse/nr-tables-nodes": "^0.3.1",
         "body-parser": "^2.4.0",
