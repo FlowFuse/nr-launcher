@@ -105,6 +105,7 @@ describe('Runtime Settings', function () {
                 settings: {
                     httpAdminRoot: '/red',
                     dashboardUI: '/dash',
+                    dashboardClientIpHeader: 'x-real-ip',
                     disableEditor: true,
                     codeEditor: 'ace',
                     theme: 'forge-dark',
@@ -138,6 +139,7 @@ describe('Runtime Settings', function () {
             settings.should.have.property('ui')
             settings.ui.should.have.property('path', '/dash')
             settings.ui.should.have.property('maxHttpBufferSize', 123)
+            settings.ui.should.have.property('clientIpHeader', 'x-real-ip')
             settings.ui.should.have.property('middleware')
             settings.ui.middleware.should.be.an.Array().and.have.length(1)
             ;(typeof settings.ui.middleware[0]).should.equal('function')
@@ -279,6 +281,7 @@ describe('Runtime Settings', function () {
             const values = {
                 httpAdminRoot: inject('adminRoot'),
                 dashboardUI: inject('dashboard'),
+                dashboardClientIpHeader: inject('clientIpHeader'),
                 codeEditor: inject('codeEditor'),
                 apiMaxLength: inject('apiMax'),
                 page: { title: inject('pageTitle'), favicon: inject('favicon') },
@@ -289,6 +292,7 @@ describe('Runtime Settings', function () {
             injected().should.eql([])
             settings.should.have.property('httpAdminRoot', values.httpAdminRoot)
             settings.ui.should.have.property('path', values.dashboardUI)
+            settings.ui.should.have.property('clientIpHeader', values.dashboardClientIpHeader)
             settings.should.have.property('apiMaxLength', values.apiMaxLength)
             settings.httpNodeCors.should.have.property('origin', values.httpNodeCORS.origin)
             settings.editorTheme.codeEditor.should.have.property('lib', values.codeEditor)
@@ -548,6 +552,33 @@ describe('Runtime Settings', function () {
         headers.should.have.property('Content-Security-Policy', 'frame-ancestors \'self\' https://FORGEURL')
         nextCalled.should.equal(true)
     })
+    it('includes dashboard clientIpHeader when it is the only dashboard setting', async function () {
+        const result = runtimeSettings.getSettingsFile({
+            baseURL: 'https://BASEURL',
+            forgeURL: 'https://FORGEURL',
+            settings: {
+                dashboardClientIpHeader: 'x-forwarded-for'
+            }
+        })
+        const settings = await loadSettings(result)
+        settings.should.have.property('ui')
+        settings.ui.should.have.property('clientIpHeader', 'x-forwarded-for')
+        settings.ui.should.not.have.property('path')
+    })
+
+    it('does not include dashboard clientIpHeader when it is empty', async function () {
+        const result = runtimeSettings.getSettingsFile({
+            baseURL: 'https://BASEURL',
+            forgeURL: 'https://FORGEURL',
+            settings: {
+                dashboardUI: '/ui',
+                dashboardClientIpHeader: ''
+            }
+        })
+        const settings = await loadSettings(result)
+        settings.ui.should.not.have.property('clientIpHeader')
+    })
+
     it('includes HA settings when enabled', async function () {
         const result = runtimeSettings.getSettingsFile({
             baseURL: 'https://BASEURL',
