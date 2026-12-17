@@ -1,3 +1,19 @@
+#### 3.4.0: Release
+
+ - chore: bump @flowfuse/nr-project-nodes to ^1.0.1 (#709)
+ - feat: [702] Write the dashboard client IP header into instance settings (#703)
+ - Bump ws from 7.5.11 to 7.5.15 (#706)
+ - Bump semver from 7.8.5 to 7.8.6 (#705)
+ - chore: bump @flowfuse/nr-schema-nodes to ^0.1.1 (#704)
+ - Bump globals from 17.14.0 to 17.15.0 in the dev-dependencies group across 1 directory (#691)
+ - Bump i18next and @node-red/util (#686)
+ - feat: Pass the schemas settings to Node-RED on hosted instances (#694)
+ - chore: bump @flowfuse/nr-schema-nodes to ^0.1.0 (#700)
+ - Bump ws from 8.22.0 to 8.23.1 (#692)
+ - Bump actions/setup-node from 7.1.0 to 7.2.0 (#697)
+ - Bump JS-DevTools/npm-publish from 4.1.5 to 4.1.6 (#698)
+ - Bump cross-spawn from 7.0.6 to 7.1.2 (#696)
+
 #### 3.3.2: Release
 
  - Bump @flowfuse/file-server from 3.2.0 to 3.3.1 in the dev-dependencies group (#688)
