@@ -1,3 +1,6 @@
+#### 3.4.1: Release
+
+
 #### 3.4.0: Release
 
  - chore: bump @flowfuse/nr-project-nodes to ^1.0.1 (#709)
